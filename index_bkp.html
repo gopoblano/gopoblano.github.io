@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gerardo Poblano — Senior QA Functional Tester &amp; Process Quality</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #d8dee4;
+      --accent: #0f5257;
+      --accent-hover: #0b3d41;
+      --accent-soft: #eef7f7;
+      --chip-bg: #f1f5f9;
+      --radius: 10px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 76px;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* HEADER FIJO (STICKY) PARA MANTENER VISIBILIDAD AL HACER SCROLL */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sticky-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sticky-identity {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .sticky-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .sticky-role {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .sticky-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.85rem;
+    }
+
+    .sticky-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .sticky-nav a:hover,
+    .sticky-nav a:focus-visible {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .sticky-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* ESCANEO EN 6 SEGUNDOS */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .hero-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.65rem, 3vw, 2.15rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+
+    .headline {
+      margin: 6px 0 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .credentials {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+
+    .btn:hover,
+    .btn:focus-visible {
+      border-color: #94a3b8;
+      background: #f8fafc;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      border-color: #b7dede;
+      color: var(--accent);
+    }
+
+    .summary {
+      margin: 18px 0 0;
+      max-width: 84ch;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+
+    .panel:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Destacar sutilmente "Links & Integrations" como bloque de acción */
+    #enlaces.panel {
+      background-color: #fbfdfd;
+      border-color: #c5dede;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Marcador discreto en los encabezados de sección para mejorar el escaneo */
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 16px;
+      border-radius: 4px;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .entry {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .entry-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px 16px;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+
+    .entry-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .entry-sub {
+      margin: 3px 0 8px;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    ul {
+      margin: 6px 0 0;
+      padding-left: 18px;
+    }
+
+    li {
+      margin-bottom: 5px;
+      font-size: 0.93rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--chip-bg);
+      color: var(--text);
+      font-size: 0.79rem;
+      font-weight: 500;
+    }
+
+    .action-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .action-link:hover,
+    .action-link:focus-visible {
+      text-decoration: underline;
+    }
+
+    /* BOTONES LIMPIOS DE ENLACES DE REFERENCIA (AGENDA Y BLOG) */
+    .quick-links-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quick-link-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .quick-link-btn:hover,
+    .quick-link-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .quick-link-arrow {
+      color: var(--accent);
+      font-size: 0.9rem;
+    }
+
+    /* BLOQUES SUPERIORES DENTRO DE ENLACES E INTEGRACIONES */
+    .compact-pdf-box {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .compact-process-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .compact-section-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .compact-pdf-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .compact-process-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .compact-process-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .compact-process-input:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .compact-process-error {
+      margin: 6px 0 0;
+      font-size: 0.78rem;
+      color: #b91c1c;
+      min-height: 1em;
+    }
+
+    .skill-group {
+      margin-bottom: 14px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-sep {
+      margin: 0 8px;
+      opacity: 0.6;
+    }
+
+    .legacy-link {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px dashed #94a3b8;
+    }
+
+    .legacy-link:hover,
+    .legacy-link:focus-visible {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 840px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sticky-nav {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 11pt;
+      }
+      .wrap {
+        max-width: 100%;
+        padding: 0;
+      }
+      .sticky-header,
+      .cta-group,
+      .compact-pdf-box,
+      .compact-process-box,
+      .quick-links-box,
+      .legacy-link,
+      .footer-sep,
+      .no-print {
+        display: none;
+      }
+      .layout {
+        grid-template-columns: 1.85fr 1fr;
+        gap: 16px;
+      }
+      .hero,
+      .panel {
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER FIJO AL HACER SCROLL -->
+  <div class="sticky-header" role="banner">
+    <div class="sticky-inner">
+      <div class="sticky-identity">
+        <a class="sticky-name" href="#top">Gerardo Poblano</a>
+        <span class="sticky-role" data-i18n="stickyRole">Senior QA Functional Tester</span>
+      </div>
+
+      <nav class="sticky-nav" aria-label="Quick navigation">
+        <a href="#experiencia" data-i18n="navExp">Experience</a>
+        <a href="#educacion" data-i18n="navEdu">Education</a>
+        <a href="#idiomas" data-i18n="navLang">Languages</a>
+        <a href="#blog-evidencia" data-i18n="navBlog">Blog</a>
+        <a href="#enlaces" data-i18n="navLinks">Links &amp; ATS</a>
+      </nav>
+
+      <div class="sticky-actions no-print">
+        <button type="button" class="btn btn-sm lang-toggle-btn" data-lang-toggle aria-label="Switch language">ES</button>
+        <a class="btn btn-sm btn-soft" href="https://cal.com/gerardo-poblano" target="_blank" rel="noopener" data-i18n="stickyBook">Book Call</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- ESCANEO EN 6 SEGUNDOS -->
+    <header class="hero" id="top">
+      <div class="hero-header">
+        <div>
+          <h1>Gerardo Poblano</h1>
+          <p class="headline" data-i18n="headline">Senior QA Functional Tester · Test Strategy &amp; Quality Control</p>
+          <p class="credentials" data-i18n="credentials">
+            B.Sc. Computer Engineering (UNAM FES Aragón) · ISTQB CTFL · iSQI CMAP · English B2 · jobs@gophernandez.com
+          </p>
+        </div>
+
+        <div class="cta-group">
+          <button type="button" class="btn btn-soft lang-toggle-btn" data-lang-toggle aria-label="Switch language to Spanish">
+            Español (ES)
+          </button>
+          <a class="btn" href="./tarjeta_presentacion.html" target="_blank" rel="noopener" data-i18n="heroContact">Contact</a>
+          <a class="btn" href="https://gophernandez.com/blog-starter-go/" target="_blank" rel="noopener" data-i18n="heroBlog">Personal Blog</a>
+          <button class="btn no-print" type="button" onclick="window.print()" data-i18n="heroPrint">Save / Print PDF</button>
+        </div>
+      </div>
+
+      <p class="summary" data-i18n="summary">
+        Senior specialist in functional quality, API validation, mobile testing (Android/iOS), and test strategy across
+        enterprise, web, and high-traffic platforms. Focused on business judgment, risk analysis, defect traceability,
+        and structured process tracking.
+      </p>
+    </header>
+
+    <main class="layout">
+      <!-- COLUMNA PRINCIPAL -->
+      <div>
+        <section class="panel" id="experiencia">
+          <h2 data-i18n="expTitle">Professional Experience</h2>
+
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title" data-i18n="exp1Title">Senior Software Test Engineer III</h3>
+              <span class="entry-meta" data-i18n="exp1Meta">Apr 2025 — Sep 2025 · Mexico City</span>
+            </div>
+            <p class="entry-sub" data-i18n="exp1Sub">Toshiba Global Commerce Solutions · Admin UI &amp; ELERA software (Costco environment)</p>
+            <ul>
+              <li data-i18n="exp1Li1">Functional and business requirement analysis, traceable test case design, and execution across simulated and integration environments.</li>
+              <li data-i18n="exp1Li2">Release cycle participation and test environment support using GitLab, Docker, Azure, Linux CLI, tmux, Ubuntu, and TestRail.</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title" data-i18n="exp2Title">Senior Quality Assurance Test Analyst</h3>
+              <span class="entry-meta" data-i18n="exp2Meta">Oct 2020 — Sep 2023 · Mexico City</span>
+            </div>
+            <p class="entry-sub" data-i18n="exp2Sub">Globant · Regression, APIs, integration &amp; mobile traffic</p>
+            <ul>
+              <li data-i18n="exp2Li1">Sprint regression test execution, base and edge-case design, scope/risk matrices, and issue tracking in Jira/Xray.</li>
+              <li data-i18n="exp2Li2">Cross-browser testing on SauceLabs, API and integration validation, and mobile/backend traffic logging with Charles Proxy and Fiddler.</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title" data-i18n="exp3Title">Senior QA Test Engineer / Test Lead</h3>
+              <span class="entry-meta" data-i18n="exp3Meta">Feb 2019 — Sep 2020 · Mexico City</span>
+            </div>
+            <p class="entry-sub" data-i18n="exp3Sub">Rightsource Business Solutions · QA strategy, REST APIs &amp; performance</p>
+            <ul>
+              <li data-i18n="exp3Li1">Agile-aligned test strategies, daily execution team enablement and coordination, and regression reporting.</li>
+              <li data-i18n="exp3Li2">API validation with Postman, Mule flow integration testing, and load/stress testing with JMeter integrated with InfluxDB and Grafana.</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title" data-i18n="exp4Title">QA Project Manager</h3>
+              <span class="entry-meta" data-i18n="exp4Meta">Feb 2018 — Nov 2018 · Mexico City</span>
+            </div>
+            <p class="entry-sub" data-i18n="exp4Sub">Infosys · API factory, UAT &amp; coordination</p>
+            <ul>
+              <li data-i18n="exp4Li1">Estimation management, test plans, UAT approach, and resource tracking across Agile and Waterfall engagements.</li>
+              <li data-i18n="exp4Li2">API test strategies with SoapUI and coordination with offshore teams in India for API test automation.</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title" data-i18n="exp5Title">QA Test Specialist</h3>
+              <span class="entry-meta" data-i18n="exp5Meta">Feb 2015 — Feb 2018 · Mexico City</span>
+            </div>
+            <p class="entry-sub" data-i18n="exp5Sub">Segundamano · Web, Mobile (iOS/Android), payments, billing &amp; monetization (AARRR)</p>
+            <ul>
+              <li data-i18n="exp5Li1">Scrum collaboration, change review across DEV/QA/Production, and regression, functional, exploratory, A/B, responsive, and cross-browser testing.</li>
+              <li data-i18n="exp5Li2">Validation of redesigns, migrations, payment gateways, billing, SMS, and AARRR flows with Selenium and Jenkins in CI/CD.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="panel" id="educacion">
+          <h2 data-i18n="eduTitle">Education</h2>
+
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title" data-i18n="eduDegree">B.Sc. in Computer Engineering</h3>
+              <span class="entry-meta" data-i18n="eduMeta">Jun 2001 — Jun 2005 · GPA: 9.28</span>
+            </div>
+            <p class="entry-sub">UNAM FES Aragón</p>
+            <div class="chips">
+              <span class="chip">UNAM FES Aragón</span>
+              <span class="chip" data-i18n="eduTagDegree">Computer Engineering</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="idiomas">
+          <h2 data-i18n="langTitle">Languages</h2>
+
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title" data-i18n="langEsTitle">Spanish — Native</h3>
+              <span class="entry-meta" data-i18n="langEsMeta">Technical &amp; executive communication</span>
+            </div>
+            <div class="chips">
+              <span class="chip" data-i18n="langEsTag1">Spanish</span>
+              <span class="chip" data-i18n="langEsTag2">Native</span>
+            </div>
+          </article>
+
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title" data-i18n="langEnTitle">English — B2 Upper Intermediate</h3>
+              <span class="entry-meta" data-i18n="langEnMeta">International collaboration</span>
+            </div>
+            <div class="chips">
+              <span class="chip" data-i18n="langEnTag1">English</span>
+              <span class="chip">B2 Upper Intermediate</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel" id="blog-evidencia">
+          <h2 data-i18n="blogSectionTitle">Personal Blog &amp; Technical-Functional Analysis</h2>
+
+          <!--
+          REFERENCIA DE ESTRUCTURA PARA FUTURAS ENTRADAS DEL BLOG:
+          <article class="entry">
+            <div class="entry-top">
+              <h3 class="entry-title">Título del artículo o análisis</h3>
+              <a class="action-link" href="https://tinyurl.com/tu-articulo" target="_blank" rel="noopener">
+                Leer en el blog →
+              </a>
+            </div>
+            <p class="entry-sub">
+              Resumen breve del enfoque, hallazgo o criterio funcional tratado en la entrada.
+            </p>
+            <div class="chips">
+              <span class="chip">Etiqueta 1</span>
+              <span class="chip">Etiqueta 2</span>
+            </div>
+          </article>
+          -->
+        </section>
+      </div>
+
+      <!-- COLUMNA LATERAL -->
+      <aside>
+        <section class="panel" id="enlaces">
+          <h2 data-i18n="linksTitle">Links &amp; Integrations</h2>
+
+          <!-- 1) CV EN PDF (ESPAÑOL E INGLÉS) ARRIBA -->
+          <div class="compact-pdf-box no-print">
+            <span class="compact-section-label" data-i18n="pdfLabel">CV PDF (Spanish &amp; English)</span>
+            <div class="compact-pdf-row">
+              <!-- Sube tu PDF a ./cv/cv-es.pdf o reemplaza por tu enlace de TinyURL -->
+              <a class="btn btn-sm btn-soft" href="./cv/cv-es.pdf" target="_blank" rel="noopener" download="Gerardo-Poblano-QA-ES.pdf">
+                PDF Español
+              </a>
+              <!-- Sube tu PDF a ./cv/cv-en.pdf o reemplaza por tu enlace de TinyURL -->
+              <a class="btn btn-sm" href="./cv/cv-en.pdf" target="_blank" rel="noopener" download="Gerardo-Poblano-QA-EN.pdf">
+                PDF English
+              </a>
+            </div>
+          </div>
+
+          <!-- 2) ACCESO COMPACTO POR PROCESS ID HACIA SOFTR / ATS ARRIBA -->
+          <div class="compact-process-box no-print">
+            <label for="process-id-input" class="compact-section-label" data-i18n="processLabel">
+              ATS by ID
+            </label>
+            <form id="process-form" class="compact-process-row" novalidate>
+              <input
+                id="process-id-input"
+                name="recordID"
+                type="text"
+                class="compact-process-input"
+                placeholder="Ex. Tracking ID"
+                autocomplete="off"
+              />
+              <button type="submit" class="btn btn-sm btn-primary" data-i18n="processBtn">Go</button>
+            </form>
+            <p id="process-feedback" class="compact-process-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- 3) ENLACES LIMPIOS DE REFERENCIA: AGENDA Y BLOG PERSONAL -->
+          <div class="quick-links-box no-print">
+            <a class="quick-link-btn" href="https://cal.com/gerardo-poblano" target="_blank" rel="noopener">
+              <span data-i18n="linkAgenda">Schedule (15 min)</span>
+              <span class="quick-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="quick-link-btn" href="https://gophernandez.com/blog-starter-go/" target="_blank" rel="noopener">
+              <span data-i18n="linkBlog">Personal Blog</span>
+              <span class="quick-link-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 data-i18n="skillsTitle">Specialties &amp; Tools</h2>
+
+          <div class="skill-group">
+            <div class="skill-label" data-i18n="skillCat1">Testing &amp; Strategy</div>
+            <div class="chips">
+              <span class="chip">Functional</span>
+              <span class="chip">Regression</span>
+              <span class="chip">Exploratory</span>
+              <span class="chip">Integration &amp; UAT</span>
+              <span class="chip">End-to-End</span>
+              <span class="chip">Mobile (iOS/Android)</span>
+              <span class="chip">Test Strategy</span>
+              <span class="chip">Risk &amp; Root Cause</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-label" data-i18n="skillCat2">APIs, Network &amp; Performance</div>
+            <div class="chips">
+              <span class="chip">API Testing</span>
+              <span class="chip">Postman / Newman / cURL</span>
+              <span class="chip">SoapUI</span>
+              <span class="chip">Charles Proxy / Fiddler</span>
+              <span class="chip">JMeter / LoadRunner</span>
+              <span class="chip">Grafana / InfluxDB</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-label" data-i18n="skillCat3">Management, CI/CD &amp; Environments</div>
+            <div class="chips">
+              <span class="chip">Jira / Xray</span>
+              <span class="chip">TestRail / Mantis</span>
+              <span class="chip">Airtable &amp; Softr</span>
+              <span class="chip">Git / GitLab</span>
+              <span class="chip">Jenkins</span>
+              <span class="chip">Docker / VMs</span>
+              <span class="chip">Linux / CLI / tmux</span>
+              <span class="chip">Scrum / Agile / CMMI</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-label" data-i18n="skillCat4">Data &amp; Messaging</div>
+            <div class="chips">
+              <span class="chip">SQL / PostgreSQL</span>
+              <span class="chip">MongoDB / Redis</span>
+              <span class="chip">RabbitMQ / ActiveMQ</span>
+              <span class="chip">SauceLabs / Selenium</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 data-i18n="certsTitle">Certifications</h2>
+          <ul>
+            <li>ISTQB Certified Tester Foundation Level (CTFL)</li>
+            <li>iSQI CMAP Mobile App Testing</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <p class="footer-note">
+      <span>Gerardo Poblano · QA Functional Tester Sr · jobs@gophernandez.com</span>
+      <span class="footer-sep" aria-hidden="true">|</span>
+      <!-- Ajusta href a la ruta o URL de tu versión anterior (ej. "./legacy/" o "./old.html") -->
+      <a id="legacy-view-link" class="legacy-link" href="./index_old.html" data-i18n="legacyLink">Legacy / Classic View</a>
+    </p>
+  </div>
+
+  <script>
+    (function () {
+      // 1) SWITCH DE IDIOMA (PREDETERMINADO: INGLÉS "en")
+      const translations = {
+        es: {
+          htmlLang: "es",
+          toggleHero: "English (EN)",
+          toggleSticky: "EN",
+          stickyRole: "QA Functional Tester Sr",
+          navExp: "Experiencia",
+          navEdu: "Educación",
+          navLang: "Idiomas",
+          navBlog: "Blog",
+          navLinks: "Enlaces & ATS",
+          stickyBook: "Agendar",
+          headline: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad",
+          credentials: "Ingeniero en Computación (UNAM FES Aragón) · ISTQB CTFL · iSQI CMAP · Inglés B2 · jobs@gophernandez.com",
+          heroBlog: "Blog Personal",
+          heroContact: "Contacto",
+          heroPrint: "Guardar / Imprimir PDF",
+          summary: "Especialista sénior en calidad funcional, validación de APIs, pruebas móviles (Android/iOS) y estrategia de pruebas en entornos empresariales, web y de alto tráfico. Enfoque en criterio de negocio, análisis de riesgo, trazabilidad de defectos y seguimiento estructurado de procesos.",
+          expTitle: "Experiencia Profesional",
+          exp1Title: "Ingeniero Senior de Pruebas de Software III",
+          exp1Meta: "Abr 2025 — Sep 2025 · Ciudad de México",
+          exp1Sub: "Toshiba Global Commerce Solutions · Admin UI y software ELERA (entorno Costco)",
+          exp1Li1: "Análisis de requisitos funcionales y de negocio, diseño de casos de prueba trazables y ejecución en entornos simulados y de integración.",
+          exp1Li2: "Participación en ciclos de liberación y soporte de entornos de prueba con GitLab, Docker, Azure, Linux CLI, tmux, Ubuntu y TestRail.",
+          exp2Title: "Analista Senior de Pruebas de Control de Calidad",
+          exp2Meta: "Oct 2020 — Sep 2023 · Ciudad de México",
+          exp2Sub: "Globant · Regresión, APIs, integración y tráfico móvil",
+          exp2Li1: "Ejecución de pruebas de regresión por sprint, diseño de casos base y casos límite, matrices de alcance y riesgo, y seguimiento de incidencias en Jira/Xray.",
+          exp2Li2: "Pruebas multi-navegador en SauceLabs, validación de APIs e integración y registro de tráfico móvil/backend con Charles Proxy y Fiddler.",
+          exp3Title: "Ingeniero Senior de Pruebas de QA / Líder de Pruebas",
+          exp3Meta: "Feb 2019 — Sep 2020 · Ciudad de México",
+          exp3Sub: "Rightsource Business Solutions · Estrategia QA, APIs REST y rendimiento",
+          exp3Li1: "Diseño de estrategias de pruebas alineadas a Agile, capacitación y coordinación del equipo de ejecución diaria y reportes de regresión.",
+          exp3Li2: "Validación de APIs con Postman, pruebas de integración en flujos Mule y pruebas de carga/estrés con JMeter integradas a InfluxDB y Grafana.",
+          exp4Title: "Gerente de Proyectos de QA",
+          exp4Meta: "Feb 2018 — Nov 2018 · Ciudad de México",
+          exp4Sub: "Infosys · Fábrica de APIs, UAT y coordinación",
+          exp4Li1: "Gestión de estimaciones, planes de pruebas, enfoque UAT y seguimiento de recursos en esquemas Agile y Waterfall.",
+          exp4Li2: "Estrategias de pruebas para servicios API con SoapUI y coordinación de equipos offshore en India para automatización de APIs.",
+          exp5Title: "Especialista de Pruebas de QA",
+          exp5Meta: "Feb 2015 — Feb 2018 · Ciudad de México",
+          exp5Sub: "Segundamano · Web, Móvil (iOS/Android), pagos, facturación y monetización (AARRR)",
+          exp5Li1: "Participación en Scrum, revisión de cambios en DEV/QA/Producción, pruebas de regresión, funcionales, exploratorias, A/B, responsive y cross-browser.",
+          exp5Li2: "Validación de rediseño, migraciones, pasarelas de pago, facturación, SMS y flujos AARRR con Selenium y Jenkins en CI/CD.",
+          eduTitle: "Educación",
+          eduDegree: "Licenciatura en Ingeniería en Computación",
+          eduMeta: "Jun 2001 — Jun 2005 · Promedio: 9.28",
+          eduTagDegree: "Ingeniería en Computación",
+          langTitle: "Idiomas",
+          langEsTitle: "Español — Nativo",
+          langEsMeta: "Comunicación técnica y ejecutiva",
+          langEsTag1: "Español",
+          langEsTag2: "Nativo",
+          langEnTitle: "Inglés — B2 Intermedio Alto",
+          langEnMeta: "Colaboración internacional",
+          langEnTag1: "Inglés",
+          blogSectionTitle: "Blog Personal y Análisis Técnico-Funcional",
+          linksTitle: "Enlaces e Integraciones",
+          pdfLabel: "CV en PDF (Español e Inglés)",
+          processLabel: "ATS por ID",
+          processPlaceholder: "Ej. ID de seguimiento",
+          processBtn: "Ir",
+          processInvalid: "Ingresa un ID de seguimiento válido.",
+          linkAgenda: "Agenda (15 min)",
+          linkBlog: "Blog Personal",
+          skillsTitle: "Especialidades y Herramientas",
+          skillCat1: "Pruebas y Estrategia",
+          skillCat2: "APIs, Red y Rendimiento",
+          skillCat3: "Gestión, CI/CD y Entornos",
+          skillCat4: "Datos y Mensajería",
+          certsTitle: "Certificaciones",
+          legacyLink: "Vista clásica / anterior"
+        }
+      };
+
+      const defaultEn = {};
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        defaultEn[key] = el.innerHTML;
+      });
+      const inputEl = document.getElementById("process-id-input");
+      const defaultEnPlaceholder = inputEl ? inputEl.placeholder : "Ex. Tracking ID";
+      defaultEn.processPlaceholder = defaultEnPlaceholder;
+      defaultEn.processInvalid = "Enter a valid tracking ID.";
+      defaultEn.htmlLang = "en";
+      defaultEn.toggleHero = "Español (ES)";
+      defaultEn.toggleSticky = "ES";
+
+      let currentLang = "en";
+      const feedbackEl = document.getElementById("process-feedback");
+
+      function applyLanguage(lang) {
+        currentLang = lang === "es" ? "es" : "en";
+        const dict = currentLang === "es" ? translations.es : defaultEn;
+        document.documentElement.lang = dict.htmlLang;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (Object.prototype.hasOwnProperty.call(dict, key)) {
+            el.innerHTML = dict[key];
+          }
+        });
+
+        if (inputEl && dict.processPlaceholder) {
+          inputEl.placeholder = dict.processPlaceholder;
+        }
+
+        document.querySelectorAll(".cta-group [data-lang-toggle]").forEach((btn) => {
+          btn.textContent = dict.toggleHero;
+        });
+
+        document.querySelectorAll(".sticky-actions [data-lang-toggle]").forEach((btn) => {
+          btn.textContent = dict.toggleSticky;
+        });
+
+        if (feedbackEl) {
+          feedbackEl.textContent = "";
+        }
+      }
+
+      document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          applyLanguage(currentLang === "en" ? "es" : "en");
+        });
+      });
+
+      // 2) ACCESO POR RECORD ID HACIA SOFTR EN NUEVA VENTANA
+      // Reemplaza "XXX" por tu subdominio real de Softr: https://XXX.softr.app/
+      const SOFTR_PROCESS_BASE_URL = "https://gopoblano.softr.app/";
+      const PARAM_NAME = "recordID";
+
+      const form = document.getElementById("process-form");
+
+      function sanitizeId(value) {
+        return (value || "").trim().replace(/[^a-zA-Z0-9_-]/g, "");
+      }
+
+      function buildProcessUrl(cleanId) {
+        const normalizedBase = SOFTR_PROCESS_BASE_URL.endsWith("/")
+          ? SOFTR_PROCESS_BASE_URL
+          : `${SOFTR_PROCESS_BASE_URL}/`;
+        const separator = normalizedBase.includes("?") ? "&" : "?";
+        return `${normalizedBase}${separator}${encodeURIComponent(PARAM_NAME)}=${encodeURIComponent(cleanId)}`;
+      }
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialId = sanitizeId(urlParams.get(PARAM_NAME) || urlParams.get("process_id"));
+      if (initialId && inputEl) {
+        inputEl.value = initialId;
+      }
+
+      if (form && inputEl && feedbackEl) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          feedbackEl.textContent = "";
+
+          const cleanId = sanitizeId(inputEl.value);
+          if (!cleanId) {
+            const dict = currentLang === "es" ? translations.es : defaultEn;
+            feedbackEl.textContent = dict.processInvalid;
+            inputEl.focus();
+            return;
+          }
+
+          inputEl.value = cleanId;
+          const targetUrl = buildProcessUrl(cleanId);
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

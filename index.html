@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Gerardo Poblano — Senior QA Functional Tester &amp; Process Quality</title>
+  <meta id="meta-description" name="description" content="Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Remote / Hybrid CDMX · Available." />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Gerardo Poblano — Senior QA Functional Tester" />
+  <meta id="og-description" property="og:description" content="Senior QA Functional Tester · Test Strategy &amp; Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Remote / Hybrid CDMX · Available." />
+  <meta property="og:url" content="https://gophernandez.com/" />
+  <meta property="og:image" content="https://gophernandez.com/assets/og-preview.png" />
+
   <style>
     :root {
       --bg: #f6f8fa;
@@ -128,6 +137,64 @@
       gap: 18px;
     }
 
+    .hero-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .availability-badge {
+      --badge-bg: var(--accent-soft);
+      --badge-border: #b7dede;
+      --badge-text: var(--accent);
+      --badge-hover-bg: #e1f2f2;
+      --badge-dot: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      border: 1px solid var(--badge-border);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.2;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .availability-badge[data-tone="selective"] {
+      --badge-bg: #fef9ec;
+      --badge-border: #f3d68a;
+      --badge-text: #855808;
+      --badge-hover-bg: #fdf2d2;
+      --badge-dot: #b47b0c;
+    }
+
+    .availability-badge[data-tone="paused"] {
+      --badge-bg: #f1f5f9;
+      --badge-border: #cbd5e1;
+      --badge-text: #475569;
+      --badge-hover-bg: #e2e8f0;
+      --badge-dot: #64748b;
+    }
+
+    .availability-badge:hover,
+    .availability-badge:focus-visible {
+      background: var(--badge-hover-bg);
+      border-color: var(--badge-text);
+    }
+
+    .availability-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--badge-dot);
+      flex-shrink: 0;
+    }
+
     h1 {
       margin: 0;
       font-size: clamp(1.65rem, 3vw, 2.15rem);
@@ -146,6 +213,37 @@
       margin: 10px 0 0;
       font-size: 0.9rem;
       color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .copy-email-btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .copy-email-btn:hover,
+    .copy-email-btn:focus-visible {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .copy-email-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 1em;
     }
 
     .cta-group {
@@ -328,6 +426,29 @@
       text-decoration: underline;
     }
 
+    /* VERIFICACIÓN DE CREDENCIALES (BADGES) */
+    .cert-item {
+      display: block;
+    }
+
+    .cert-item > span {
+      display: inline;
+      margin-right: 6px;
+    }
+
+    .cert-verify {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .cert-verify:hover,
+    .cert-verify:focus-visible {
+      text-decoration: underline;
+    }
+
     /* BOTONES LIMPIOS DE ENLACES DE REFERENCIA (AGENDA Y BLOG) */
     .quick-links-box {
       margin-top: 14px;
@@ -466,8 +587,27 @@
 
     @media (max-width: 840px) {
       .layout {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
       }
+      .layout > div,
+      .layout > aside {
+        display: contents;
+      }
+      .layout > .panel,
+      .layout > div > .panel,
+      .layout > aside > .panel {
+        width: 100%;
+        margin-bottom: 20px;
+      }
+      #experiencia { order: 1; }
+      #enlaces { order: 2; }
+      #certificaciones { order: 3; }
+      #educacion { order: 4; }
+      #idiomas { order: 5; }
+      #blog-evidencia { order: 6; }
+      #especialidades { order: 7; margin-bottom: 0; }
       .sticky-nav {
         display: none;
       }
@@ -487,6 +627,8 @@
       .compact-pdf-box,
       .compact-process-box,
       .quick-links-box,
+      .copy-email-btn,
+      .copy-email-status,
       .legacy-link,
       .footer-sep,
       .no-print {
@@ -534,10 +676,19 @@
     <header class="hero" id="top">
       <div class="hero-header">
         <div>
-          <h1>Gerardo Poblano</h1>
+          <div class="hero-title-row">
+            <h1>Gerardo Poblano</h1>
+            <a id="availability-badge" class="availability-badge no-print" data-tone="available" href="https://cal.com/gerardo-poblano" target="_blank" rel="noopener">
+              <span class="availability-dot" aria-hidden="true"></span>
+              <span id="availability-badge-text"></span>
+            </a>
+          </div>
           <p class="headline" data-i18n="headline">Senior QA Functional Tester · Test Strategy &amp; Quality Control</p>
-          <p class="credentials" data-i18n="credentials">
-            B.Sc. Computer Engineering (UNAM FES Aragón) · ISTQB CTFL · iSQI CMAP · English B2 · jobs@gophernandez.com
+          <p class="credentials">
+            <span data-i18n="credentials">B.Sc. Computer Engineering (UNAM FES Aragón) · ISTQB CTFL · iSQI CMAP · English B2 ·</span>
+            <span id="contact-email-text">jobs@gophernandez.com</span>
+            <button type="button" id="copy-email-btn" class="copy-email-btn no-print" data-i18n="copyEmailBtn">Copy email</button>
+            <span id="copy-email-status" class="copy-email-status no-print" role="status" aria-live="polite"></span>
           </p>
         </div>
 
@@ -743,7 +894,7 @@
           </div>
         </section>
 
-        <section class="panel">
+        <section class="panel" id="especialidades">
           <h2 data-i18n="skillsTitle">Specialties &amp; Tools</h2>
 
           <div class="skill-group">
@@ -797,11 +948,21 @@
           </div>
         </section>
 
-        <section class="panel">
+        <section class="panel" id="certificaciones">
           <h2 data-i18n="certsTitle">Certifications</h2>
           <ul>
-            <li>ISTQB Certified Tester Foundation Level (CTFL)</li>
-            <li>iSQI CMAP Mobile App Testing</li>
+            <li class="cert-item">
+              <span>ISTQB Certified Tester Foundation Level (CTFL)</span>
+              <a class="cert-verify" href="https://isqi.skillsclub.com/ff39cfbe-0fcc-4c58-a150-95172472d0f0?key=cbb4929dfa947d8559febc76c44d80df20529466643949b34e095a304f2f1117&record_view=true" target="_blank" rel="noopener" data-i18n="certVerify">
+                Verify →
+              </a>
+            </li>
+            <li class="cert-item">
+              <span>iSQI CMAP Mobile App Testing</span>
+              <a class="cert-verify" href="https://isqi.skillsclub.com/ff39cfbe-0fcc-4c58-a150-95172472d0f0?key=cbb4929dfa947d8559febc76c44d80df20529466643949b34e095a304f2f1117&record_view=true" target="_blank" rel="noopener" data-i18n="certVerify">
+                Verify →
+              </a>
+            </li>
           </ul>
         </section>
       </aside>
@@ -817,6 +978,122 @@
 
   <script>
     (function () {
+      // 0) CONFIGURACIÓN PARAMETRIZABLE DE DISPONIBILIDAD Y MODALIDAD
+      // Cambia únicamente "activeKey" para actualizar el badge y los meta descriptions.
+      const AVAILABILITY_CONFIG = {
+        activeKey: "remote_hybrid_cdmx",
+        fallback: {
+          tone: "available",
+          en: "Remote / Hybrid CDMX · Available",
+          es: "Remoto / Híbrido CDMX · Disponible",
+          metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Remote / Hybrid CDMX · Available.",
+          ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Remote / Hybrid CDMX · Available.",
+          metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Remoto / Híbrido CDMX · Disponible.",
+          ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Remoto / Híbrido CDMX · Disponible."
+        },
+        states: {
+          remote_hybrid_cdmx: {
+            tone: "available",
+            en: "Remote / Hybrid CDMX · Available",
+            es: "Remoto / Híbrido CDMX · Disponible",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Remote / Hybrid CDMX · Available.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Remote / Hybrid CDMX · Available.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Remoto / Híbrido CDMX · Disponible.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Remoto / Híbrido CDMX · Disponible."
+          },
+          remote_only: {
+            tone: "available",
+            en: "Remote Only · Available",
+            es: "Solo Remoto · Disponible",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Remote Only · Available.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Remote Only · Available.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Solo Remoto · Disponible.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Solo Remoto · Disponible."
+          },
+          remote_regions: {
+            tone: "available",
+            en: "Remote (US / LATAM / MX) · Available",
+            es: "Remoto (EE. UU. / LATAM / MX) · Disponible",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Remote (US / LATAM / MX) · Available.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Remote (US / LATAM / MX) · Available.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Remoto (EE. UU. / LATAM / MX) · Disponible.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Remoto (EE. UU. / LATAM / MX) · Disponible."
+          },
+          hybrid_cdmx: {
+            tone: "available",
+            en: "Hybrid CDMX · Available",
+            es: "Híbrido CDMX · Disponible",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Hybrid CDMX · Available.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Hybrid CDMX · Available.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Híbrido CDMX · Disponible.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Híbrido CDMX · Disponible."
+          },
+          hybrid_north_west_cdmx: {
+            tone: "available",
+            en: "Hybrid North/West CDMX · Available",
+            es: "Híbrido Norte/Poniente CDMX · Disponible",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Hybrid North/West CDMX · Available.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Hybrid North/West CDMX · Available.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Híbrido Norte/Poniente CDMX · Disponible.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Híbrido Norte/Poniente CDMX · Disponible."
+          },
+          contract_remote: {
+            tone: "available",
+            en: "Remote / Contract · Available",
+            es: "Remoto / Proyecto · Disponible",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Remote / Contract · Available.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Remote / Contract · Available.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Remoto / Proyecto · Disponible.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Remoto / Proyecto · Disponible."
+          },
+          advisory_open: {
+            tone: "available",
+            en: "Advisory & QA Consulting · Open",
+            es: "Consultoría QA & Asesoría · Abierto",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Advisory & QA Consulting · Open.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Advisory & QA Consulting · Open.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Consultoría QA & Asesoría · Abierto.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Consultoría QA & Asesoría · Abierto."
+          },
+          selective: {
+            tone: "selective",
+            en: "Selective · High-Fit Roles",
+            es: "Selectivo · Roles de Alta Afinidad",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Selective · High-Fit Roles.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Selective · High-Fit Roles.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Selectivo · Roles de Alta Afinidad.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Selectivo · Roles de Alta Afinidad."
+          },
+          limited_consulting: {
+            tone: "selective",
+            en: "Limited Availability · Consulting",
+            es: "Disponibilidad Limitada · Consultoría",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Limited Availability · Consulting.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Limited Availability · Consulting.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Disponibilidad Limitada · Consultoría.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Disponibilidad Limitada · Consultoría."
+          },
+          not_looking: {
+            tone: "paused",
+            en: "Not Currently Looking",
+            es: "Sin Búsqueda Activa por el Momento",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Not Currently Looking.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Not Currently Looking.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Sin Búsqueda Activa por el Momento.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Sin Búsqueda Activa por el Momento."
+          },
+          unavailable: {
+            tone: "paused",
+            en: "Booked / Unavailable",
+            es: "Agenda Completa · No Disponible",
+            metaEn: "Gerardo Poblano — Senior QA Functional Tester. B.Sc. Computer Engineering (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, English B2. Booked / Unavailable.",
+            ogEn: "Senior QA Functional Tester · Test Strategy & Quality Control · ISTQB CTFL · iSQI CMAP · English B2 · Booked / Unavailable.",
+            metaEs: "Gerardo Poblano — QA Functional Tester Sr. Ingeniería en Computación (UNAM FES Aragón), ISTQB CTFL, iSQI CMAP, Inglés B2. Agenda Completa · No Disponible.",
+            ogEs: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad · ISTQB CTFL · iSQI CMAP · Inglés B2 · Agenda Completa · No Disponible."
+          }
+        }
+      };
+
       // 1) SWITCH DE IDIOMA (PREDETERMINADO: INGLÉS "en")
       const translations = {
         es: {
@@ -831,7 +1108,8 @@
           navLinks: "Enlaces & ATS",
           stickyBook: "Agendar",
           headline: "QA Functional Tester Sr · Estrategia de Pruebas & Control de Calidad",
-          credentials: "Ingeniero en Computación (UNAM FES Aragón) · ISTQB CTFL · iSQI CMAP · Inglés B2 · jobs@gophernandez.com",
+          credentials: "Ingeniero en Computación (UNAM FES Aragón) · ISTQB CTFL · iSQI CMAP · Inglés B2 ·",
+          copyEmailBtn: "Copiar correo",
           heroBlog: "Blog Personal",
           heroContact: "Contacto",
           heroPrint: "Guardar / Imprimir PDF",
@@ -889,6 +1167,7 @@
           skillCat3: "Gestión, CI/CD y Entornos",
           skillCat4: "Datos y Mensajería",
           certsTitle: "Certificaciones",
+          certVerify: "Verificar →",
           legacyLink: "Vista clásica / anterior"
         }
       };
@@ -907,7 +1186,42 @@
       defaultEn.toggleSticky = "ES";
 
       let currentLang = "en";
+      const badgeEl = document.getElementById("availability-badge");
+      const badgeTextEl = document.getElementById("availability-badge-text");
+      const metaDescEl = document.getElementById("meta-description");
+      const ogDescEl = document.getElementById("og-description");
       const feedbackEl = document.getElementById("process-feedback");
+      const copyEmailBtn = document.getElementById("copy-email-btn");
+      const copyEmailStatus = document.getElementById("copy-email-status");
+      const emailTextEl = document.getElementById("contact-email-text");
+      let copyTimer = null;
+
+      function renderAvailabilityBadge(lang) {
+        const activeState =
+          AVAILABILITY_CONFIG.states[AVAILABILITY_CONFIG.activeKey] ||
+          AVAILABILITY_CONFIG.fallback;
+        const isEs = lang === "es";
+
+        if (badgeEl && badgeTextEl) {
+          badgeTextEl.textContent = isEs ? activeState.es : activeState.en;
+          badgeEl.setAttribute("data-tone", activeState.tone || "available");
+        }
+
+        if (metaDescEl) {
+          metaDescEl.setAttribute("content", isEs ? activeState.metaEs : activeState.metaEn);
+        }
+
+        if (ogDescEl) {
+          ogDescEl.setAttribute("content", isEs ? activeState.ogEs : activeState.ogEn);
+        }
+      }
+
+      function getCopyText(type) {
+        if (currentLang === "es") {
+          return type === "copied" ? "Copiado" : "No se pudo copiar";
+        }
+        return type === "copied" ? "Copied" : "Copy failed";
+      }
 
       function applyLanguage(lang) {
         currentLang = lang === "es" ? "es" : "en";
@@ -920,6 +1234,8 @@
             el.innerHTML = dict[key];
           }
         });
+
+        renderAvailabilityBadge(currentLang);
 
         if (inputEl && dict.processPlaceholder) {
           inputEl.placeholder = dict.processPlaceholder;
@@ -936,13 +1252,57 @@
         if (feedbackEl) {
           feedbackEl.textContent = "";
         }
+        if (copyEmailStatus) {
+          copyEmailStatus.textContent = "";
+        }
       }
+
+      renderAvailabilityBadge(currentLang);
 
       document.querySelectorAll("[data-lang-toggle]").forEach((btn) => {
         btn.addEventListener("click", function () {
           applyLanguage(currentLang === "en" ? "es" : "en");
         });
       });
+
+      // COPIAR CORREO EN 1 CLIC
+      if (copyEmailBtn && copyEmailStatus && emailTextEl) {
+        copyEmailBtn.addEventListener("click", function () {
+          const emailAddress = (emailTextEl.textContent || "jobs@gophernandez.com").trim();
+          const showStatus = function (msg) {
+            copyEmailStatus.textContent = msg;
+            if (copyTimer) {
+              clearTimeout(copyTimer);
+            }
+            copyTimer = setTimeout(function () {
+              copyEmailStatus.textContent = "";
+            }, 2200);
+          };
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(emailAddress).then(
+              function () {
+                showStatus(getCopyText("copied"));
+              },
+              function () {
+                showStatus(getCopyText("error"));
+              }
+            );
+          } else {
+            const tempInput = document.createElement("input");
+            tempInput.value = emailAddress;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+              document.execCommand("copy");
+              showStatus(getCopyText("copied"));
+            } catch (e) {
+              showStatus(getCopyText("error"));
+            }
+            document.body.removeChild(tempInput);
+          }
+        });
+      }
 
       // 2) ACCESO POR RECORD ID HACIA SOFTR EN NUEVA VENTANA
       // Reemplaza "XXX" por tu subdominio real de Softr: https://XXX.softr.app/
