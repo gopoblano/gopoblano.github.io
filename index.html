@@ -559,6 +559,63 @@
       color: var(--text);
     }
 
+    /* VISOR MODAL DE PDF EN NAVEGADOR */
+    .pdf-modal {
+      display: flex;
+      flex-direction: column;
+      width: min(960px, 94vw);
+      height: min(86vh, 820px);
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+      margin: auto;
+    }
+
+    .pdf-modal:not([open]) {
+      display: none;
+    }
+
+    .pdf-modal::backdrop {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(2px);
+    }
+
+    .pdf-modal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .pdf-modal-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .pdf-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pdf-modal-frame {
+      flex: 1 1 auto;
+      width: 100%;
+      height: auto;
+      min-height: 0;
+      border: 0;
+      display: block;
+      background: #ffffff;
+    }
+
     .footer-note {
       margin-top: 24px;
       text-align: center;
@@ -611,6 +668,11 @@
       .sticky-nav {
         display: none;
       }
+      .pdf-modal {
+        width: 96vw;
+        height: 90vh;
+        height: 90dvh;
+      }
     }
 
     @media print {
@@ -631,6 +693,7 @@
       .copy-email-status,
       .legacy-link,
       .footer-sep,
+      .pdf-modal,
       .no-print {
         display: none;
       }
@@ -852,11 +915,29 @@
             <span class="compact-section-label" data-i18n="pdfLabel">CV PDF (Spanish &amp; English)</span>
             <div class="compact-pdf-row">
               <!-- Sube tu PDF a ./cv/cv-es.pdf o reemplaza por tu enlace de TinyURL -->
-              <a class="btn btn-sm btn-soft" href="./cv/cv-es.pdf" target="_blank" rel="noopener" download="Gerardo-Poblano-QA-ES.pdf">
+              <a
+                class="btn btn-sm btn-soft"
+                href="./cv/cv-es.pdf"
+                target="_blank"
+                rel="noopener"
+                data-pdf-preview
+                data-pdf-title-en="CV — Spanish (PDF)"
+                data-pdf-title-es="CV — Español (PDF)"
+                data-pdf-download="Gerardo-Poblano-QA-ES.pdf"
+              >
                 PDF Español
               </a>
               <!-- Sube tu PDF a ./cv/cv-en.pdf o reemplaza por tu enlace de TinyURL -->
-              <a class="btn btn-sm" href="./cv/cv-en.pdf" target="_blank" rel="noopener" download="Gerardo-Poblano-QA-EN.pdf">
+              <a
+                class="btn btn-sm"
+                href="./cv/cv-en.pdf"
+                target="_blank"
+                rel="noopener"
+                data-pdf-preview
+                data-pdf-title-en="CV — English (PDF)"
+                data-pdf-title-es="CV — Inglés (PDF)"
+                data-pdf-download="Gerardo-Poblano-QA-EN.pdf"
+              >
                 PDF English
               </a>
             </div>
@@ -953,13 +1034,25 @@
           <ul>
             <li class="cert-item">
               <span>ISTQB Certified Tester Foundation Level (CTFL)</span>
-              <a class="cert-verify" href="https://isqi.skillsclub.com/ff39cfbe-0fcc-4c58-a150-95172472d0f0?key=cbb4929dfa947d8559febc76c44d80df20529466643949b34e095a304f2f1117&record_view=true" target="_blank" rel="noopener" data-i18n="certVerify">
+              <a class="cert-verify" href="https://isqi.skillsclub.com/ff39cfbe-0fcc-4c58-a150-95172472d0f0?key=cbb4929dfa947d8559febc76c44d80df20529466643949b34e095a304f2f1117&amp;record_view=true" target="_blank" rel="noopener" data-i18n="certVerify">
                 Verify →
               </a>
             </li>
             <li class="cert-item">
               <span>iSQI CMAP Mobile App Testing</span>
-              <a class="cert-verify" href="https://isqi.skillsclub.com/ff39cfbe-0fcc-4c58-a150-95172472d0f0?key=cbb4929dfa947d8559febc76c44d80df20529466643949b34e095a304f2f1117&record_view=true" target="_blank" rel="noopener" data-i18n="certVerify">
+              <a class="cert-verify" href="https://isqi.skillsclub.com/ff39cfbe-0fcc-4c58-a150-95172472d0f0?key=cbb4929dfa947d8559febc76c44d80df20529466643949b34e095a304f2f1117&amp;record_view=true" target="_blank" rel="noopener" data-i18n="certVerify">
+                Verify →
+              </a>
+            </li>
+            <li class="cert-item">
+              <span>Scrum Fundamentals Certified (SFC™)</span>
+              <a class="cert-verify" href="https://www.scrumstudy.com/certification/verify?type=SFC&amp;number=72280" target="_blank" rel="noopener" data-i18n="certVerify">
+                Verify →
+              </a>
+            </li>
+            <li class="cert-item">
+              <span>Linux Essentials — Cisco</span>
+              <a class="cert-verify" href="https://www.credly.com/badges/c5be0f02-845d-4905-9e4a-718ba34aef84/public_url" target="_blank" rel="noopener" data-i18n="certVerify">
                 Verify →
               </a>
             </li>
@@ -975,6 +1068,18 @@
       <a id="legacy-view-link" class="legacy-link" href="./index_old.html" data-i18n="legacyLink">Legacy / Classic View</a>
     </p>
   </div>
+
+  <!-- VISOR MODAL DE PDF -->
+  <dialog id="pdf-preview-modal" class="pdf-modal no-print" aria-labelledby="pdf-modal-title">
+    <div class="pdf-modal-bar">
+      <span id="pdf-modal-title" class="pdf-modal-title">CV Preview</span>
+      <div class="pdf-modal-actions">
+        <a id="pdf-modal-dl" class="btn btn-sm btn-soft" href="#" target="_blank" rel="noopener" download data-i18n="pdfDownload">Download</a>
+        <button type="button" id="pdf-modal-close" class="btn btn-sm btn-primary" data-i18n="pdfClose">Close</button>
+      </div>
+    </div>
+    <iframe id="pdf-modal-frame" class="pdf-modal-frame" title="PDF Preview"></iframe>
+  </dialog>
 
   <script>
     (function () {
@@ -1155,6 +1260,8 @@
           blogSectionTitle: "Blog Personal y Análisis Técnico-Funcional",
           linksTitle: "Enlaces e Integraciones",
           pdfLabel: "CV en PDF (Español e Inglés)",
+          pdfDownload: "Descargar",
+          pdfClose: "Cerrar",
           processLabel: "ATS por ID",
           processPlaceholder: "Ej. ID de seguimiento",
           processBtn: "Ir",
@@ -1345,6 +1452,53 @@
           inputEl.value = cleanId;
           const targetUrl = buildProcessUrl(cleanId);
           window.open(targetUrl, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      // 3) VISOR MODAL DE PDF EN NAVEGADOR
+      const modal = document.getElementById("pdf-preview-modal");
+      const frame = document.getElementById("pdf-modal-frame");
+      const titleEl = document.getElementById("pdf-modal-title");
+      const dlLink = document.getElementById("pdf-modal-dl");
+      const closeBtn = document.getElementById("pdf-modal-close");
+
+      if (modal && frame && titleEl && dlLink && closeBtn && typeof modal.showModal === "function") {
+        document.querySelectorAll("[data-pdf-preview]").forEach((link) => {
+          link.addEventListener("click", function (event) {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const isSmallMobile = window.matchMedia("(max-width: 639px)").matches;
+            if (isSmallMobile) return;
+            event.preventDefault();
+
+            const href = link.getAttribute("href");
+            const modalTitle = currentLang === "es"
+              ? (link.dataset.pdfTitleEs || link.textContent.trim())
+              : (link.dataset.pdfTitleEn || link.textContent.trim());
+
+            frame.src = href.includes("#") ? href : `${href}#view=FitH`;
+            titleEl.textContent = modalTitle;
+            dlLink.href = href;
+            if (link.dataset.pdfDownload) {
+              dlLink.setAttribute("download", link.dataset.pdfDownload);
+            }
+            modal.showModal();
+          });
+        });
+
+        function closePdfModal() {
+          modal.close();
+          frame.src = "";
+        }
+
+        closeBtn.addEventListener("click", closePdfModal);
+        modal.addEventListener("cancel", function (event) {
+          event.preventDefault();
+          closePdfModal();
+        });
+        modal.addEventListener("click", function (event) {
+          if (event.target === modal) {
+            closePdfModal();
+          }
         });
       }
     })();
