@@ -312,6 +312,20 @@
       align-items: start;
     }
 
+    @media (min-width: 841px) {
+      .sidebar-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .sidebar-stack > .panel {
+        margin-bottom: 0;
+      }
+      .sidebar-stack > #enlaces { order: 1; }
+      .sidebar-stack > #certificaciones { order: 2; }
+      .sidebar-stack > #especialidades { order: 3; }
+    }
+
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -906,7 +920,7 @@
       </div>
 
       <!-- COLUMNA LATERAL -->
-      <aside>
+      <aside class="sidebar-stack">
         <section class="panel" id="enlaces">
           <h2 data-i18n="linksTitle">Links &amp; Integrations</h2>
 
